@@ -8,7 +8,7 @@ a panel of links to every app, like the Google apps menu.
 Install it from a release tag:
 
 ```bash
-pnpm add github:digorgonzola/app-switcher#v0.1.1
+pnpm add github:digorgonzola/app-switcher#v0.1.2
 ```
 
 Render it in the app shell and import the styles once:

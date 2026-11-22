@@ -1,6 +1,9 @@
 import { Grip } from 'lucide-react'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { APPS, type AppId } from './apps'
+
+/** Matches the apps' 16px page gutter on phones. */
+const VIEWPORT_GUTTER = 16
 
 interface Props {
   /** The app this switcher is shown in; its tile is marked as the current page. */
@@ -14,7 +17,20 @@ export function AppSwitcher({ current, align = 'end' }: Props) {
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLElement>(null)
   const panelId = useId()
+
+  // The button can sit anywhere in a narrow top bar, so lining the panel up
+  // with it can push the panel off screen. Shift it back inside the gutter.
+  useLayoutEffect(() => {
+    const panel = panelRef.current
+    if (!isOpen || !panel) return
+    panel.style.translate = ''
+    const { left, right } = panel.getBoundingClientRect()
+    const maxRight = document.documentElement.clientWidth - VIEWPORT_GUTTER
+    const shift = left < VIEWPORT_GUTTER ? VIEWPORT_GUTTER - left : Math.min(0, maxRight - right)
+    if (shift !== 0) panel.style.translate = `${shift}px 0`
+  }, [isOpen])
 
   useEffect(() => {
     if (!isOpen) return
@@ -57,7 +73,7 @@ export function AppSwitcher({ current, align = 'end' }: Props) {
       >
         <Grip size={20} aria-hidden />
       </button>
-      <nav id={panelId} className={`app-switcher__panel app-switcher__panel--${align}`} aria-label="Apps" hidden={!isOpen}>
+      <nav ref={panelRef} id={panelId} className={`app-switcher__panel app-switcher__panel--${align}`} aria-label="Apps" hidden={!isOpen}>
         <ul className="app-switcher__grid">
           {APPS.map((app) => {
             const Icon = app.icon
