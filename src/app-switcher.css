@@ -55,7 +55,11 @@
 
 .app-switcher__grid {
   display: grid;
-  grid-template-columns: repeat(var(--app-switcher-columns), minmax(0, var(--space-96)));
+  /* An explicit width, because the panel sizes to its content: it gives
+     96px tracks, which shrink when the panel is clamped on a narrow phone. */
+  grid-template-columns: repeat(var(--app-switcher-columns), minmax(0, 1fr));
+  width: calc(var(--app-switcher-columns) * var(--space-96) + (var(--app-switcher-columns) - 1) * var(--space-8));
+  max-width: 100%;
   gap: var(--space-8);
   margin: 0;
   padding: 0;
