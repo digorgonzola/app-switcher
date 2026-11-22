@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices",
+    ":pinAllExceptPeerDependencies",
+    "schedule:weekly"
+  ],
+  "timezone": "Australia/Hobart",
+  "labels": ["dependencies"],
+  "minimumReleaseAge": "14 days",
+  "semanticCommits": "enabled",
+  "semanticCommitType": "build",
+  "postUpdateOptions": ["pnpmDedupe"],
+  "osvVulnerabilityAlerts": true
+}
