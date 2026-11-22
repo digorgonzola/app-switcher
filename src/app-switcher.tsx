@@ -1,9 +1,10 @@
 import { Grip } from 'lucide-react'
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { APPS, type AppId } from './apps'
 
 /** Matches the apps' 16px page gutter on phones. */
 const VIEWPORT_GUTTER = 16
+const MAX_COLUMNS = 3
 
 interface Props {
   /** The app this switcher is shown in; its tile is marked as the current page. */
@@ -44,11 +45,20 @@ export function AppSwitcher({ current, align = 'end' }: Props) {
       setIsOpen(false)
       buttonRef.current?.focus()
     }
+    // A width change can move or hide the button (rotation, crossing the
+    // sidebar breakpoint), which leaves the panel's shift stale. Height alone
+    // changes when a phone's address bar hides on scroll, so it is ignored.
+    const openWidth = window.innerWidth
+    const closeOnWidthChange = () => {
+      if (window.innerWidth !== openWidth) setIsOpen(false)
+    }
     document.addEventListener('pointerdown', closeOnOutsidePointer)
     document.addEventListener('keydown', closeOnEscape)
+    window.addEventListener('resize', closeOnWidthChange)
     return () => {
       document.removeEventListener('pointerdown', closeOnOutsidePointer)
       document.removeEventListener('keydown', closeOnEscape)
+      window.removeEventListener('resize', closeOnWidthChange)
     }
   }, [isOpen])
 
@@ -74,7 +84,7 @@ export function AppSwitcher({ current, align = 'end' }: Props) {
         <Grip size={20} aria-hidden />
       </button>
       <nav ref={panelRef} id={panelId} className={`app-switcher__panel app-switcher__panel--${align}`} aria-label="Apps" hidden={!isOpen}>
-        <ul className="app-switcher__grid">
+        <ul className="app-switcher__grid" style={{ '--app-switcher-columns': Math.min(MAX_COLUMNS, APPS.length) } as CSSProperties}>
           {APPS.map((app) => {
             const Icon = app.icon
             return (

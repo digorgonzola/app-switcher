@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
 import { APPS, AppSwitcher } from '../src'
@@ -57,6 +57,20 @@ describe('AppSwitcher', () => {
     await user.tab()
     await user.tab()
 
+    expect(button.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('closes when the viewport width changes, but not on a height-only resize', async () => {
+    const { user, button } = renderSwitcher()
+    await user.click(button)
+
+    window.dispatchEvent(new Event('resize'))
+    expect(button.getAttribute('aria-expanded')).toBe('true')
+
+    window.innerWidth += 100
+    await act(async () => {
+      window.dispatchEvent(new Event('resize'))
+    })
     expect(button.getAttribute('aria-expanded')).toBe('false')
   })
 })

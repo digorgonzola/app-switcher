@@ -55,7 +55,7 @@
 
 .app-switcher__grid {
   display: grid;
-  grid-template-columns: repeat(3, var(--space-96));
+  grid-template-columns: repeat(var(--app-switcher-columns), minmax(0, var(--space-96)));
   gap: var(--space-8);
   margin: 0;
   padding: 0;
