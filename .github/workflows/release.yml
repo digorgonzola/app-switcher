@@ -22,7 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       # Push the tag and create the release. Nothing else is needed: the
-      # version lives in the tag, so no commit is pushed back to main.
+      # version lives in the tag, so no commit is pushed back to main, and
+      # .releaserc.json turns off the PR and issue comments and labels that
+      # would need more permissions.
       contents: write
     steps:
       - name: Checkout code

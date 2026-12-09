@@ -41,8 +41,8 @@ import 'app-switcher/tokens.css'
 ```
 
 Do not copy the file into an app. To change a token, edit
-[`src/tokens.css`](src/tokens.css), bump `version`, and tag a release as
-described below. A server-rendered app that has no CSS bundler copies the file
+[`src/tokens.css`](src/tokens.css) and merge it with a `feat:` or `fix:`
+commit; the release is automatic (see Releases below). A server-rendered app that has no CSS bundler copies the file
 at build time instead (see the auth app's `build` script).
 
 The switcher styles use `--accent`, `--accent-subtle`, `--border`,
@@ -93,9 +93,9 @@ messages since the last tag and picks the next version:
 
 | Commit type | Release |
 |---|---|
-| `fix:`, `perf:` | patch (`v0.2.0` to `v0.2.1`) |
+| `fix:`, `perf:`, `revert:` | patch (`v0.2.0` to `v0.2.1`) |
 | `feat:` | minor (`v0.2.0` to `v0.3.0`) |
-| `BREAKING CHANGE:` in the body, or `!` after the type | major (`v0.2.0` to `v1.0.0`) |
+| `BREAKING CHANGE:` in the commit footer | major (`v0.2.0` to `v1.0.0`) |
 | `docs:`, `ci:`, `refactor:`, `test:`, `chore:`, `build:` | none |
 
 If there is a release, it creates the tag `vX.Y.Z` and a GitHub release with
@@ -103,8 +103,12 @@ notes. Do not tag by hand, and do not bump `version` in `package.json`: it
 stays `0.0.0-development` because the tag is the version. Apps install the tag
 (`github:digorgonzola/app-switcher#vX.Y.Z`).
 
-Merge PRs with a merge commit, or squash with a Conventional Commits title.
-Both work. A rebase merge also works, but each commit on the PR then counts.
+A `!` after the type (`feat!:`) does not count. Put `BREAKING CHANGE:` in the
+footer of the commit message.
+
+With a merge commit or a rebase merge, each commit on the PR counts. With a
+squash merge, only the message of the squash commit counts, so give the PR a
+Conventional Commits title.
 
 ## Develop
 
