@@ -1,2 +1,3 @@
 /.github/ @digorgonzola
 /.github/CODEOWNERS @digorgonzola
+/.releaserc.json @digorgonzola
