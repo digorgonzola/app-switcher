@@ -41,8 +41,8 @@ import 'app-switcher/tokens.css'
 ```
 
 Do not copy the file into an app. To change a token, edit
-[`src/tokens.css`](src/tokens.css), bump `version`, and tag a release as
-described below. A server-rendered app that has no CSS bundler copies the file
+[`src/tokens.css`](src/tokens.css) and merge it with a `feat:` or `fix:`
+commit; the release is automatic (see Releases below). A server-rendered app that has no CSS bundler copies the file
 at build time instead (see the auth app's `build` script).
 
 The switcher styles use `--accent`, `--accent-subtle`, `--border`,
@@ -76,13 +76,39 @@ back as aliases; two names for one colour is how the copies drifted.
 ## Add an app to the suite
 
 1. Add it to `APPS` in [`src/apps.ts`](src/apps.ts).
-2. Bump `version` in `package.json`, merge, and push a matching tag
-   (`git tag vX.Y.Z && git push origin vX.Y.Z`).
+2. Give the PR a Conventional Commits title, such as `feat: add the mail app`,
+   and merge it. The release happens by itself (see below).
 3. Renovate opens a PR in each app that uses the switcher.
 
 The new app must be behind the same Cloudflare Access team
 (`crunchyapple.cloudflareaccess.com`), so switching apps does not ask for a
 new sign-in.
+
+## Releases
+
+Releases are automatic. When a commit lands on `main`,
+[`release.yml`](.github/workflows/release.yml) runs the tests and then runs
+[semantic-release](https://semantic-release.gitbook.io). It reads the commit
+messages since the last tag and picks the next version:
+
+| Commit type | Release |
+|---|---|
+| `fix:`, `perf:`, `revert:` | patch (`v0.2.0` to `v0.2.1`) |
+| `feat:` | minor (`v0.2.0` to `v0.3.0`) |
+| `BREAKING CHANGE:` in the commit footer | major (`v0.2.0` to `v1.0.0`) |
+| `docs:`, `ci:`, `refactor:`, `test:`, `chore:`, `build:` | none |
+
+If there is a release, it creates the tag `vX.Y.Z` and a GitHub release with
+notes. Do not tag by hand, and do not bump `version` in `package.json`: it
+stays `0.0.0-development` because the tag is the version. Apps install the tag
+(`github:digorgonzola/app-switcher#vX.Y.Z`).
+
+A `!` after the type (`feat!:`) does not count. Put `BREAKING CHANGE:` in the
+footer of the commit message.
+
+With a merge commit or a rebase merge, each commit on the PR counts. With a
+squash merge, only the message of the squash commit counts, so give the PR a
+Conventional Commits title.
 
 ## Develop
 
