@@ -77,7 +77,7 @@ back as aliases; two names for one colour is how the copies drifted.
 
 1. Add it to `APPS` in [`src/apps.ts`](src/apps.ts).
 2. Bump `version` in `package.json`, merge, and push a matching tag
-   (`git tag v0.2.0 && git push origin v0.2.0`).
+   (`git tag vX.Y.Z && git push origin vX.Y.Z`).
 3. Renovate opens a PR in each app that uses the switcher.
 
 The new app must be behind the same Cloudflare Access team
