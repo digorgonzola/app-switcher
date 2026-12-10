@@ -54,8 +54,7 @@ describe('AppSwitcher', () => {
   it('closes when focus tabs out of the panel', async () => {
     const { user, button } = renderSwitcher()
     await user.click(button)
-    await user.tab()
-    await user.tab()
+    for (const _app of APPS) await user.tab()
 
     expect(button.getAttribute('aria-expanded')).toBe('false')
   })
