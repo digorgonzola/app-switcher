@@ -1,4 +1,4 @@
-import { CalendarCheck, type LucideIcon, Receipt } from 'lucide-react'
+import { CalendarCheck, type LucideIcon, Mail, Receipt } from 'lucide-react'
 
 export interface SuiteApp {
   id: string
@@ -11,6 +11,7 @@ export interface SuiteApp {
 export const APPS = [
   { id: 'roster', name: 'Roster', url: 'https://roster.crunchyapple.xyz/', icon: CalendarCheck },
   { id: 'bills', name: 'Bill tracker', url: 'https://bills.crunchyapple.xyz/', icon: Receipt },
+  { id: 'mail', name: 'Mail', url: 'https://mail.crunchyapple.xyz/', icon: Mail },
 ] as const satisfies readonly SuiteApp[]
 
 export type AppId = (typeof APPS)[number]['id']
