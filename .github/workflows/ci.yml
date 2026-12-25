@@ -45,3 +45,6 @@ jobs:
 
       - name: Type check
         run: pnpm run typecheck
+
+      - name: Test the Required Checks action
+        run: node .github/actions/wait-for-required-checks/index.test.cjs
