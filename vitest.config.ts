@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  test: { environment: 'jsdom' },
+  // .github/actions has a plain Node test, which ci.yml runs with node.
+  test: { environment: 'jsdom', include: ['test/**/*.test.{ts,tsx}'] },
 })
